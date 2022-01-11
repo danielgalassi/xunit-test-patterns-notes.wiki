@@ -19,3 +19,16 @@ Modifying the SUT is a dangerous thing whether we are putting in _Test Hooks_ (7
 We need to ensure that we are testing the software in a configuration that is truly representative of how it will be used in production.
 
 ### Principle: Keep Tests Independent
+If tests are interdependent and (even worse) order dependent, we will deprive ourselves of the useful feedback that individual test failures provide.
+An _Independent Test_ can be run by itself. It sets up its own _Fresh Fixture_ (311) to put the SUT into a state that lets it verify the behaviour it is testing. Tests that build a _Fresh Fixture_ are much more likely to be independent than tests that use a _Shared Fixture_ (317).
+
+### Principle: Isolate the SUT
+When our software depends on other software that may change over time, our tests may suddenly start failing because the behaviour of the other software has changed. This problem, which is called _Context Sensitivity_ is a form of _Fragile Test_.
+Whatever we are testing, we should strive to isolate it as much as possible from all other parts of the software that we choose not to test. This isolation of elements allows us to _Test Concerns Separately_ and allows us to _Keep Tests Independent_ of one another. It also helps us create a _Robust Test_ by reducing the likelihood of _Context Snesitivity_ caused by too much coupling between our SUT and the software that surrounds it.
+
+### Principle: Minimise Test Overlap
+Proving that all of the functionality works correctly in all possible combinations and interaction scenarios is nearly impossible. Picking the tests to write is an exercise in risk management.
+Having several tests verify the same functionality is likely to increase test maintenance costs and probably won't improve quality very much.
+We do want to ensure that all test conditions are covered by the tests that we do use. Each test condition should be covered by exactly one test -- no more, no less. If it seems to provide value to test the code in several different ways, we may have identified several different test conditions.
+
+### Principle Minimise Untestable Code
