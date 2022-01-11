@@ -1,6 +1,5 @@
 ## The Principles
-Test Automation Manifesto: [here](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.454.4170&rep=rep1&type=pdf)
-The manifesto is a list of the qualities the authors would like to see in a test, not a set of patterns that can be directly applied.
+The Test Automation Manifesto ([here](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.454.4170&rep=rep1&type=pdf)) is a list of the qualities the authors would like to see in a test, not a set of patterns that can be directly applied.
 
 ### Principle: Write the Tests First
 Test-driven development is an acquired habit.
