@@ -32,3 +32,29 @@ Having several tests verify the same functionality is likely to increase test ma
 We do want to ensure that all test conditions are covered by the tests that we do use. Each test condition should be covered by exactly one test -- no more, no less. If it seems to provide value to test the code in several different ways, we may have identified several different test conditions.
 
 ### Principle Minimise Untestable Code
+Some kinds of code are difficult to test using Fully Automated Tests. Some components or code can be "untestable" if they share this common problem: they are embedded in a context that makes it hard to instantiate or interact with them from automated tests.
+We can refactor the untestable code to improve its testability by moving the logic we want to test out of the class/component that is causing the lack of testability.
+
+### Principle: Verify One Condition per Test
+Some tests require a starting state other than the default state of the SUT, and many operations of the SUT leave it in a different state from its original state.
+There is a strong temptation to reuse the end state of one test condition as the starting state of the next test condition by combining the verification of the two test conditions into a single _Test_ because this makes testing more efficient.
+This approach is not recommended, however, because when one assertion fails, the rest of the test will not be executed (in xUnit). As a consequence, it becomes more difficult to achieve _Defect Localisation_.
+
+Each _Scripted Test_ should verify a single test condition. This single-mindedness is possible because the test fixture is set up programmatically rather than by a human. Programs can set up fixtures very quickly and they don't have trouble executing exactly the same sequence of steps hundreds of times! If several tests need the same test Fixture, we can use _Implicit Setup_ (424) or _Delegated Setup_ (411).
+We design each test to have four distinct phases (358) that are executed in sequence:
+1. **Fixture Setup**: setting up the test fixture (the "before" picture) that is required for the system to exhibit the expected behaviour as well as anything we need to put in place to observe the actual outcome (such as using a _Test Double_).
+2. **Test Execution**: running the step to validate a single, distinct behaviour (_Single Condition Test_)
+3. **Result Verification**: doing whatever is necessary to determine whether the expected outcome has been obtained and failing the test if it has not.
+4. **Fixture Teardown**: tearing down the test fixture and putting the system back into the state in which we found it.
+
+One possibly contentious aspect of _Verify One Condition per Test_ is what we mean by "one condition".
+
+### Principle: Test Concerns Separately
+The behaviour of a complex application consists of the aggregate of a large number of smaller behaviours.
+Each of these behaviours is a different concern and may have a significant number of scenarios in which it needs to be verified.
+The problem with testing several concerns in a single _Test_ is that this method will be broken whenever any of the tested concerns is modified.
+Even worse, it won't be obvious which concern is the one at fault.
+Testing our concerns separately allows a failure to tell us that we have a problem in a specific part of our system rather than simply saying that we have a problem somewhere.
+
+### Principle: Ensure Commensurate Effort and Responsibility
+The amount of effort it takes to write or modify tests should not exceed the effort it takes to implement the corresponding functionality. Likewise, the tools required to write or maintain the test should require no more expertise than the tools used to implement the functionality. <-- ideally, I guess.
