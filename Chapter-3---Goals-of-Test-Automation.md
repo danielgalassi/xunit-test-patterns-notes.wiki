@@ -44,6 +44,9 @@ What makes tests easy to run? Four specific goals answer this question:
 #### Goal: Fully Automated Tests
 A test that can be run without any _Manual Intervention_ (250).
 
+#### Goal: Self-Checking Test
+A Self-Checking Test has encoded within it everything that the test needs to verify that the expected outcome is correct.
+
 #### Goal: Repeatable Test
 A _Repeatable Test_ can be run many times in a row and will produce exactly the same results without any human intervention between runs.
 The power of the red bar diminishes significantly when we see it regularly without good reasons.
