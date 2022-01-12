@@ -41,7 +41,7 @@ What makes tests easy to run? Four specific goals answer this question:
 * They must be _Repeatable Tests_ so they can be run multiple times with the same result.
 * Ideally, each test should be an _Independent Test_ that can be run by itself.
 
-**Goal: Fully Automated Tests**
+**Goal: [Fully Automated Tests](#FullyAutomatedTests)**
 A test that can be run without any _Manual Intervention_ (250).
 
 **Goal: Repeatable Test**
