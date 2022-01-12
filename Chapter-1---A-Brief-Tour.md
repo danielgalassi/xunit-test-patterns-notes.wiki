@@ -17,10 +17,10 @@ If at all possible, we avoid using _Chained Tests_ (454) -- they are just the te
 
 ## Unit Tests
 
-For our unit tests to be effective, each one should be a _Fully Automated Test_ (26) that does a **round-trip test** against a class through its public interface. Each test is a _Single-Condition Test_ (45). We should also write our tests so that each part of the _Four-Phase Test_ (358) is easily recognisable.
+For our unit tests to be effective, each one should be a _[Fully Automated Test](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-3---Goals-of-Test-Automation#goal-self-checking-test)_ that does a **round-trip test** against a class through its public interface. Each test is a _Single-Condition Test_ (45). We should also write our tests so that each part of the _Four-Phase Test_ (358) is easily recognisable.
 
 We use a _Fresh Fixture_ strategy so that we do not have to worry about _Interacting Tests_ or **fixture teardown**.
 
 Each _Test_ (Test Method in the book) can use _Delegated Setup_ (411) to build a _Minimal Fixture_ (302) that makes the tests easily understood by calling well-named _Creation Methods_ (415) to build the objects required for each test fixture.
 
-To make the tests self-checking (_Self-Checking Tests) (26), we express the expected outcome of each test as one or more _Expected Objects_ (_State Verification_ 462) and compare them with the actual objects returned by the **system under test** using the built-in _Equality Assertions_ (362) or _Custom Assertions_ (474) that implement our own **test-specific equality**.
+To make the tests self-checking, we express the expected outcome of each test as one or more _Expected Objects_ (_State Verification_ 462) and compare them with the actual objects returned by the **system under test** using the built-in _Equality Assertions_ (362) or _Custom Assertions_ (474) that implement our own **test-specific equality**.
