@@ -41,4 +41,19 @@ Tests are run by using a Test Runner.
 The main reason for running automated tests is to determine the results. For the results to be meaningful, we need a standard way to describe them.
 
 "No news is good news", focussing on the test failures rather than inspecting a bunch of passing tests as they roll by.
-There should be no need to examine any output when a _[Self-Checking Test](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-3---Goals-of-Test-Automation#goal-self-checking-test)_ passes.
+There should be no need to examine any output when a _[Self-Checking Test](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-3---Goals-of-Test-Automation#goal-self-checking-test)_ passes. A test is considered to have failed when an assertion fails.
+
+The failure of a single test, while significant, does not prevent the remaining tests from being run; this is in keeping with the principle _Keep Tests Independent_ (42).
+A test is considered to have an error when either the system or the test itself fails in an unexpected way.
+For each test error or test failure, xUnit records information that can be examined to help understand exactly what went wrong. As a minimum, the name of the test, along with the nature of the problem (whether it was a failed assertion or a software error).
+
+## Under the xUnit Covers
+
+### Test Commands
+Most members of the xUnit family convert each test into an object with a run method or a common way of executing it.
+
+### Test Suite Objects
+The _Test Suite Factory_ provides a method called 'suite' that returns a test suite object containing a list of tests. In languages that support some form of reflection, xUnit may use Test Discovery features to discover the tests and automatically construct the Test Suite containing them.
+When test discovery is not available, suites must implement a Test Enumeration feature which takes more effort and is more likely to lead to _Lost Tests_.
+
+Tests can be typically stored in files or modules. A final option is to encode the tests as data in a file and use a single _Data-Driven Test_ (288) interpreter to execute them. The main disadvantage of this approach is that it restricts the kinds of tests that can be run to those implemented by the _Data-Driven Test_ interpreter.
