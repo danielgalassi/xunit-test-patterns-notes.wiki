@@ -58,7 +58,7 @@ When cleaning is necessary, the most consistent and foolproof strategy is to use
 To avoid "biting off more than they can chew", our tests should be small and test one thing at a time. The major exception to the mandate to keep _Tests_ short occurs with functional tests that express real usage scenarios of the application.
 
 #### Goal: Expressive Tests
-The "expressiveness gap" can be addressed by building up a library of _Test Utilities_ that constitute a domain-specific testing language. Such a collection of methods allows test automaters to express the concepts that they wish to test without having to translate their thoughts into much more detailed code.
+The "expressiveness gap" can be addressed by building up a library of _Test Utilities_ that constitute a domain-specific testing language. Such a collection of methods allows test automation developers to express the concepts that they wish to test without having to translate their thoughts into much more detailed code.
 Move most of the supporting code to _Test Utilities_, where it needs to be modified in only one place if it is affected by a change in the SUT.
 
 #### Goal: Separation of Concerns
