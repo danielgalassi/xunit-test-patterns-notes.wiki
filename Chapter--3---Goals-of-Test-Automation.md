@@ -65,7 +65,7 @@ Move most of the supporting code to _Test Utilities_, where it needs to be modif
 Separation of concerns applies in two dimensions:
 1. We want to keep test code separate from our production code and
 2. We want each test to focus on a single concern
-to avoid _Obscure Tests_ (186).
+to avoid _[Obscure Tests](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-15---Code-Smells#obscure-tests)_.
 
 #### Goal: Robust Test
 We need to minimise overlap between tests. We also need to ensure that changes to the environment don't affect our tests; we do this by isolating the SUT from the environment as much as possible. This results in much more _Robust Tests_.
