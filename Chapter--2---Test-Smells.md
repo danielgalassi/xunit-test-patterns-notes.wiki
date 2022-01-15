@@ -20,7 +20,7 @@ _Assertion Roulette_ (224) can make it difficult to determine how and why tests 
 
 These _Erratic Tests_ (228) are both very annoying and time-consuming to fix, because they have numerous possible causes.
 A few causes are listed here:
-* _Interacting Tests_ arise when several tests use a _Shared Fixture_ (317). They make it hard to run tests individually or to run several test suites as part of a larger _Suite of Suites_ (387).
+* _Interacting Tests_ arise when several tests use a _[Shared Fixture](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-18---Test-Strategy-Patterns#shared-fixture)_. They make it hard to run tests individually or to run several test suites as part of a larger _Suite of Suites_ (387).
 * _Test Run Wars_ occur when several _Test Runners_ (377) run tests against a _Shared Fixture_ at the same time.
 * _Unrepeatable Tests_ provide a different result between the first and subsequent *test runs*. They may force the test automated to perform a _Manual Intervention_ (250) between test runs.
 
