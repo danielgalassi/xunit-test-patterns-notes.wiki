@@ -42,7 +42,7 @@ What makes tests easy to run? Four specific goals answer this question:
 * Ideally, each test should be an _Independent Test_ that can be run by itself.
 
 #### Goal: Fully Automated Tests
-A test that can be run without any _Manual Intervention_ (250).
+A test that can be run without any _[Manual Intervention](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-16---Behaviour-Smells#manual-intervention)_.
 
 #### Goal: Self-Checking Test
 A Self-Checking Test has encoded within it everything that the test needs to verify that the expected outcome is correct.
