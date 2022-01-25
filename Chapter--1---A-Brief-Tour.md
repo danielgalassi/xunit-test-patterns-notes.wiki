@@ -7,7 +7,7 @@ Note: functional tests are called "customer tests" in the book
 ## Functional Tests
 
 Enumerating the tests before we begin their development is an important step, whether or not we actually automate the tests.
-We can automate the tests using _Scripted Tests_ (285) or _Data-Driven Tests_ (288).
+We can automate the tests using _[Scripted Tests](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-18---Test-Strategy-Patterns#scripted-test)_ or _[Data-Driven Tests](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-18---Test-Strategy-Patterns#data-driven-test)_ (288).
 
 Long tests are often _Obscure Tests_ (186) and tend not to provide very good _[Defect Localisation](https://github.com/danielgalassi/xunit-test-patterns-notes/wiki/Chapter-3---Goals-of-Test-Automation#goal-defect-localisation)_. We can also use well-written _Tests as Documentation_ to identify how the system is supposed to work.
 
